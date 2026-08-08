@@ -1,4 +1,3 @@
-#include "quantum_keycodes_legacy.h"
 #include "rgb_matrix.h"
 
 #include "indicators.h"
@@ -7,7 +6,7 @@
 
 bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        case RGB_TOG:
+        case RM_TOGG:
             if (record->event.pressed) {
                 switch (rgb_matrix_get_flags()) {
                     case LED_FLAG_ALL: {
@@ -27,12 +26,12 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 }
             }
             return false;
-        case RGB_MOD:
+        case RM_NEXT:
             if (record->event.pressed) {
                 rgb_matrix_step_noeeprom();
             }
             return false;
-        case RGB_RMOD:
+        case RM_PREV:
             if (record->event.pressed) {
                 rgb_matrix_step_reverse_noeeprom();
             }
@@ -43,7 +42,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 blink_space(true);
             }
             return false;
-        case RGB_SPI:
+        case RM_SPDU:
             if (record->event.pressed) {
                 if (rgb_matrix_get_speed() >= (255 - RGB_MATRIX_SPD_STEP)) {
                     // this update would put us at max
@@ -55,7 +54,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 rgb_matrix_increase_speed_noeeprom();
             }
             return false;
-        case RGB_SPD:
+        case RM_SPDD:
             if (record->event.pressed) {
                 if (rgb_matrix_get_speed() <= RGB_MATRIX_SPD_STEP) {
                     blink_arrows();
@@ -67,7 +66,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 rgb_matrix_decrease_speed_noeeprom();
             }
             return false;
-        case RGB_HUI:
+        case RM_HUEU:
             if (record->event.pressed) {
                 if (rgb_matrix_get_hue() >= (255 - RGB_MATRIX_HUE_STEP)) {
                     // this update would put us at max
@@ -80,7 +79,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 rgb_matrix_increase_hue_noeeprom();
             }
             return false;
-        case RGB_HUD:
+        case RM_HUED:
             if (record->event.pressed) {
                 if (rgb_matrix_get_hue() <= RGB_MATRIX_HUE_STEP) {
                     // this update would put us at min
@@ -93,7 +92,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 rgb_matrix_decrease_hue_noeeprom();
             }
             return false;
-        case RGB_SAI:
+        case RM_SATU:
             if (record->event.pressed) {
                 if (rgb_matrix_get_sat() >= (255 - RGB_MATRIX_SAT_STEP)) {
                     // this update would put us at max
@@ -106,7 +105,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 indicator_enqueue(59, 150, 1, RGB_WHITE); // L - SAI
             }
             return false;
-        case RGB_SAD:
+        case RM_SATD:
             if (record->event.pressed) {
                 if (rgb_matrix_get_sat() <= RGB_MATRIX_SAT_STEP) {
                     // this update would put us at min
@@ -119,7 +118,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 indicator_enqueue(59, 150, 1, RGB_WHITE); // K - SAD
             }
             return false;
-        case RGB_VAI:
+        case RM_VALU:
             if (record->event.pressed) {
                 if (rgb_matrix_get_val() >= (RGB_MATRIX_MAXIMUM_BRIGHTNESS - RGB_MATRIX_VAL_STEP)) {
                     indicator_enqueue(66, 200, 4, INDICATOR_RGB_DARK_RED); // . - VAI
@@ -132,7 +131,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 indicator_enqueue(66, 150, 1, RGB_WHITE); // . - VAI
             }
             return false;
-        case RGB_VAD:
+        case RM_VALD:
             if (record->event.pressed) {
                 if (rgb_matrix_get_val() <= RGB_MATRIX_VAL_STEP) {
                     indicator_enqueue(66, 200, 2, RGB_BLACK);              // . - VAI

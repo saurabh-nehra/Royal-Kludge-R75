@@ -76,10 +76,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [1] = LAYOUT( /* Fn Layer */
         _______,  KC_MYCM,  KC_WHOM,  KC_MAIL,  KC_CALC,  KC_MSEL,  KC_MSTP,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,   KC_SCRL,  KC_PAUSE,
         _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______,  KC_PSCR,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RGB_HUD,  RGB_HUI,  RGB_M_P,  RGB_RMOD,  RGB_MOD,  RGB_TOG,  KC_INS,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RGB_SAD,  RGB_SAI,  RGB_SPD,  _______,             _______,  KC_END,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RGB_VAD,  RGB_VAI,  _______,   MO(2),              RGB_VAI,
-        _______,  _______,  _______,                      _______,                                _______,  _______,              RGB_SPD, RGB_VAD,  RGB_SPI 
+        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_HUED,  RM_HUEU,  RGB_M_P,  RM_PREV,  RM_NEXT,  RM_TOGG,  KC_INS,
+        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_SATD,  RM_SATU,  RM_SPDD,  _______,             _______,  KC_END,
+        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_VALD,  RM_VALU,  _______,   MO(2),              RM_VALU,
+        _______,  _______,  _______,                      _______,                                _______,  _______,              RM_SPDD, RM_VALD,  RM_SPDU 
         ),
 
     [2] = LAYOUT( /* Options Layer */
