@@ -41,7 +41,8 @@ socd_cleaner_t socd_h = {{KC_A, KC_D}, SOCD_CLEANER_LAST};
 enum tap_dance_keys {
     TD_RESET, // require 3 taps to reset board
     TD_CLEAR, // require 3 taps to clear eeprom
-    TD_CTL_TG // require double tap to enable ctl layer
+    TD_CTL_TG, // require double tap to enable ctl layer
+    TD_TG3_MO1
 };
 
 // *****************************
@@ -53,11 +54,39 @@ enum custom_keycodes {
     SOCDTOG,
 };
 
+static bool td_tg3_mo1_held = false;
+
+void td_tg3_mo1_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count != 1) {
+        return;
+    }
+
+    if (state->pressed) {
+        // Hold: momentarily activate layer 1.
+        layer_on(1);
+        td_tg3_mo1_held = true;
+    } else {
+        // Tap: toggle layer 3.
+        layer_invert(3);
+    }
+}
+
+void td_tg3_mo1_reset(tap_dance_state_t *state, void *user_data) {
+    if (td_tg3_mo1_held) {
+        layer_off(1);
+        td_tg3_mo1_held = false;
+    }
+}
 // clang-format off
 tap_dance_action_t tap_dance_actions[] = {
-    [TD_RESET]  = ACTION_TAP_DANCE_FN(safe_reset),
-    [TD_CLEAR]  = ACTION_TAP_DANCE_FN(safe_clear),
-    [TD_CTL_TG] = ACTION_TAP_DANCE_LAYER_TOGGLE(KC_RCTL, 2)
+    [TD_RESET]   = ACTION_TAP_DANCE_FN(safe_reset),
+    [TD_CLEAR]   = ACTION_TAP_DANCE_FN(safe_clear),
+    [TD_CTL_TG]  = ACTION_TAP_DANCE_LAYER_TOGGLE(KC_RCTL, 2),
+    [TD_TG3_MO1] = ACTION_TAP_DANCE_FN_ADVANCED(
+        NULL,
+        td_tg3_mo1_finished,
+        td_tg3_mo1_reset
+    )
 };
 // clang-format on
 
@@ -65,58 +94,57 @@ tap_dance_action_t tap_dance_actions[] = {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [0] = LAYOUT( /* Base Layer */
-        KC_ESC,   KC_F1,    KC_F2,    KC_F3,    KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,   KC_F11,   KC_F12,   KC_DEL,   KC_MUTE,
-        KC_GRV,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_HOME,  
-        KC_TAB,   KC_Q,     KC_W,     KC_E,     KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_BSLS,  KC_PGUP,    
-        KC_CAPS,  KC_A,     KC_S,     KC_D,     KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,  KC_QUOT,            KC_ENT,   KC_PGDN,          
-        KC_LSFT,  KC_Z,     KC_X,     KC_C,     KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_SLSH,  KC_RSFT,            KC_UP,
-        KC_LCTL,  KC_LCMD,  KC_LALT,                      KC_SPC,                                 KC_RALT,  MO(1),              KC_LEFT,  KC_DOWN,  KC_RGHT
-        ),
-
-    [1] = LAYOUT( /* Fn Layer */
-        _______,  KC_MYCM,  KC_WHOM,  KC_MAIL,  KC_CALC,  KC_MSEL,  KC_MSTP,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,   KC_SCRL,  KC_PAUSE,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______,  KC_PSCR,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_HUED,  RM_HUEU,  RGB_M_P,  RM_PREV,  RM_NEXT,  RM_TOGG,  KC_INS,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_SATD,  RM_SATU,  RM_SPDD,  _______,             _______,  KC_END,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_VALD,  RM_VALU,  _______,   MO(2),              RM_VALU,
-        _______,  _______,  _______,                      _______,                                _______,  _______,              RM_SPDD, RM_VALD,  RM_SPDU 
-        ),
-
-    [2] = LAYOUT( /* Options Layer */
-        _______,  TO(0),    TO(3),    TO(4),   _______,  _______,    _______,    _______,    _______,    _______,    _______,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,
-        _______,  TD_KB_RST,  _______,  _______,  _______,  SOCDTOG,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,         _______,  _______,
-        _______,  TD_KB_CLR,  _______,  _______,  _______,  _______,  NK_TOGG,  _______,  _______,  _______,  _______,  _______,           _______,
-        _______,  _______,  _______,                      _______,                                 _______,  _______,            _______,  _______,  _______
+        KC_CAPS,  KC_F1,    KC_F2,    KC_F3,    KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,   KC_F11,   KC_F12,   KC_DEL,   KC_MUTE,
+        KC_GRV,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_HOME,
+        KC_TAB,   KC_Q,     KC_W,     KC_E,     KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_BSLS,  KC_PGUP,
+        MT(MOD_LCTL, KC_ESC), KC_A, KC_S, KC_D, KC_F, KC_G, KC_H, KC_J, KC_K, KC_L, KC_SCLN, KC_QUOT, KC_ENT, KC_PGDN,
+        KC_LSFT,  KC_Z,     KC_X,     KC_C,     KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_SLSH,  KC_RSFT, KC_UP,
+        KC_LCTL,  TD(TD_TG3_MO1), KC_LGUI,                      KC_SPC,                                 KC_LALT, TD(TD_TG3_MO1), KC_LEFT, KC_DOWN, KC_RGHT
     ),
 
-    [3] = LAYOUT( /* Mac Layer */
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,            _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,            _______,
-        _______,  KC_LALT,  KC_LGUI,                      _______,                                 KC_RGUI,  _______,            _______,  _______,  _______ 
-        ),
+    [1] = LAYOUT( /* Fn Layer */
+        KC_TRNS,  KC_MYCM,  KC_WWW_HOME, KC_MAIL, KC_CALC, KC_MSEL, KC_MSTP, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, KC_SCRL, KC_TRNS,
+        SOCDTOG,  KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS,  KC_TRNS, MS_UP,        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, RGB_M_P, RM_PREV, RM_NEXT, RM_TOGG, KC_INS,
+        KC_TRNS,  MS_LEFT, MS_DOWN,      MS_RGHT, KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_TRNS, KC_TRNS, KC_TRNS, KC_END,
+        MS_BTN2,  KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, RM_VALU ,
+        KC_TRNS,  KC_TRNS, KC_TRNS,                      MS_BTN1,                                KC_TRNS, MO(4), RM_HUED, RM_VALD, RM_HUEU
+    ),
 
+    [2] = LAYOUT( /* Layer 2 */
+        KC_ESC,   KC_F1,    KC_F2,     KC_F3,     KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,   KC_F11,   KC_F12,   KC_DEL,   KC_MUTE,
+        KC_GRV,   KC_1,     KC_2,      KC_3,      KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_HOME,
+        KC_TAB,   KC_Q,     KC_W,      KC_E,      KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_BSLS,  KC_PGUP,
+        KC_CAPS,  KC_A,     KC_S,      KC_D,      KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,  KC_QUOT,  KC_ENT,    KC_PGDN,
+        KC_LSFT,  KC_Z,     KC_X,      KC_C,      KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_SLSH,  KC_RSFT,  KC_UP,
+        KC_LCTL,  KC_LALT,  KC_LGUI,                      KC_SPC,                                 KC_RGUI,  KC_TRNS,  KC_LEFT,  KC_DOWN,  KC_RGHT
+    ),
 
-    [4] = LAYOUT( /* Num Layer */
-        _______,  TO(0),    _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  KC_NUM,   KC_P7,  KC_P8,  KC_P9,  KC_PAST,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  XXXXXXX,  KC_P4,  KC_P5,  KC_P6,  KC_PMNS,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  XXXXXXX,  KC_P1,  KC_P2,  KC_P3,  KC_PPLS,  _______,            _______,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  XXXXXXX,  KC_P0,  KC_PDOT,  KC_PSLS,  KC_PENT,  _______,            _______,
-        _______,  _______,  _______,                      _______,                                 _______,  _______,            _______,  _______,  _______ 
-        ),   
+    [3] = LAYOUT( /* Numpad Layer */
+        KC_TRNS,  KC_BRID,  KC_BRIU,  KC_TRNS,  KC_TRNS,  RM_VALD,  RM_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  KC_SCRL,  KC_TRNS,
+        KC_TRNS,  KC_TRNS, KC_TRNS,   KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_BSPC,  KC_PSCR,
+        KC_TRNS,  KC_TRNS, KC_TRNS,   KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_P7,    KC_P8,    KC_P9,    KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_INS,
+        KC_TRNS,  KC_TRNS, KC_TRNS,   KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_P4,    KC_P5,    KC_P6,    KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_END,
+        KC_TRNS,  KC_TRNS, KC_TRNS,   KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_P0,    KC_P1,    KC_P2,    KC_P3,    KC_PCMM,  KC_TRNS,  KC_TRNS,
+        KC_TRNS,  KC_TRNS, KC_TRNS,                      KC_TRNS,                                KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS
+    ),
+
+    [4] = LAYOUT( /* Reset / EEPROM Layer */
+        TD(TD_RESET),    KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,
+        KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,
+        KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,
+        KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,
+        KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  TD(TD_CLEAR), KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS,  KC_TRNS,  KC_TRNS,                      KC_TRNS,                                KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS
+    )
 };
 
 #ifdef ENCODER_MAP_ENABLE
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [0] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},  // Volume control on layer 0
-    [1] = {ENCODER_CCW_CW(KC_MRWD, KC_MFFD)},  // No action on layer 1
+    [1] = {ENCODER_CCW_CW(KC_BRID, KC_BRIU)},  // No action on layer 1
     [2] = {ENCODER_CCW_CW(_______, _______)}, // Media rewind/forward on layer 2
-    [3] = {ENCODER_CCW_CW(_______, _______)},  // No action on layer 3
+    [3] = {ENCODER_CCW_CW(KC_MPRV, KC_MNXT)},  // No action on layer 3
     [4] = {ENCODER_CCW_CW(_______, _______)},  // No action on layer 4
 };
 #endif
