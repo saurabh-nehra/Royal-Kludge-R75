@@ -108,9 +108,10 @@ You can verify that the device is visible to the operating system before flashin
 
 This project is built from the custom QMK source tree.
 
-For the ANSI VIA firmware, from the QMK firmware directory:
+For the ANSI VIA firmware, from the QMK firmware directory (`~/qmk_firmware`):
 
 ```shell
+cd ~/qmk_firmware
 qmk compile -j 0 -kb rk/r75/ansi -km via
 ```
 
@@ -120,9 +121,15 @@ The important arguments are:
 | :---------------- | :------------------------------------- |
 | `-j 0`            | Use all available CPU threads          |
 | `-kb rk/r75/ansi` | Build the R75 ANSI keyboard definition |
-| `-km via`         | Build the `via` keymap                 |
+| `-km via`         | Build the `via` keymap (VIA support)   |
 
-The compiled firmware will be written to QMK's normal build/output location.
+The compiled firmware is written to:
+
+```text
+~/qmk_firmware/.build/rk_r75_ansi_via.bin
+```
+
+It is also copied to `~/qmk_firmware/rk_r75_ansi_via.bin`.
 
 For ISO, use the corresponding ISO keyboard target when building the ISO firmware.
 
@@ -147,10 +154,20 @@ The repository also uses the WB32 DFU updater for command-line flashing.
 The general workflow is:
 
 ```shell
-wb32-dfu-updater_cli <firmware-file>
+# Confirm the keyboard is visible in DFU mode
+wb32-dfu-updater_cli -l
+
+# Flash the compiled firmware to the keyboard
+wb32-dfu-updater_cli -D ~/qmk_firmware/.build/rk_r75_ansi_via.bin
 ```
 
-Use the firmware image produced by the QMK build rather than one of the stock backup files.
+Alternatively, to wait for the DFU device to appear before flashing:
+
+```shell
+wb32-dfu-updater_cli -w -D ~/qmk_firmware/.build/rk_r75_ansi_via.bin
+```
+
+Use `-D` (`--download`) to write the firmware to the device. Do not use `-U` (`--upload`), which reads firmware from the device instead. Use the firmware image produced by the QMK build rather than one of the stock backup files.
 
 **Do not flash `original-firmware.bin`, `r75-stock-backup.bin`, or `r75-stock-wb32-dfu-256k.bin` unless you are intentionally performing a stock-firmware recovery.**
 
@@ -229,10 +246,15 @@ For traditional QMK functionality:
 From the QMK firmware directory:
 
 ```shell
+cd ~/qmk_firmware
 qmk compile -j 0 -kb rk/r75/ansi -km via
 ```
 
-The `-j 0` option allows QMK to use all available CPU threads, reducing compilation time.
+The `-j 0` option allows QMK to use all available CPU threads, reducing compilation time. The resulting ANSI VIA firmware is written to `~/qmk_firmware/.build/rk_r75_ansi_via.bin` and can be flashed with:
+
+```shell
+wb32-dfu-updater_cli -D ~/qmk_firmware/.build/rk_r75_ansi_via.bin
+```
 
 ---
 
