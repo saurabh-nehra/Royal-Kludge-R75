@@ -1,0 +1,4 @@
+#pragma once
+
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
+#define BOTH_SHIFTS_TURNS_ON_CAPS_WORD

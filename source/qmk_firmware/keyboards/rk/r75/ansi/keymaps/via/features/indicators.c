@@ -123,37 +123,6 @@ void blink_NKRO(bool isEnabling) {
 }
 
 
-void highlight_fn_keys(uint8_t led_min, uint8_t led_max) {
-    /*
-     * Get current RGB color.
-     * Force V to 255 so we can calculate the
-     * complementary color at full brightness.
-     *
-     * set_indicator_color() then scales it back
-     * down according to the user's brightness setting.
-     */
-    HSV current_hsv = rgb_matrix_get_hsv();
-    current_hsv.v = 255;
-
-    rgb_led_t rgb = hsv_to_rgb(current_hsv);
-    rgb_led_t new_rgb = get_complementary_color(rgb, false);
-
-    /*
-     * F1 through = are LEDs 23 through 34.
-     */
-    for (int i = 34; i >= 23; i--) {
-        set_indicator_color(
-            i,
-            new_rgb.r,
-            new_rgb.g,
-            new_rgb.b,
-            led_min,
-            led_max
-        );
-    }
-}
-
-
 bool rgb_matrix_indicators_advanced_user(
     uint8_t led_min,
     uint8_t led_max
@@ -179,7 +148,6 @@ bool rgb_matrix_indicators_advanced_user(
      * layer-specific indicators stand out.
      */
     if (IS_LAYER_ON(1) ||
-        IS_LAYER_ON(2) ||
         IS_LAYER_ON(3) ||
         IS_LAYER_ON(4)) {
 
@@ -244,57 +212,14 @@ bool rgb_matrix_indicators_advanced_user(
 
 
     /*
-     * Layer 2 — Configuration
+     * Layer 2 - Game: Esc, W A S D
      */
-    if (IS_LAYER_ON(2)) {
+    if (IS_LAYER_ON(2) && !IS_LAYER_ON(1)) {
+        const uint8_t led_indexes[] = {21, 47, 51, 52, 53};
 
-        // N = NKRO
-        set_indicator_color(
-            69,
-            0xFF, 0x00, 0x00,
-            led_min,
-            led_max
-        );
-
-        // T = SnapTap
-        set_indicator_color(
-            44,
-            0xFF, 0xA5, 0x00,
-            led_min,
-            led_max
-        );
-
-        // Q = Reset
-        set_indicator_color(
-            48,
-            0xFF, 0xFF, 0x00,
-            led_min,
-            led_max
-        );
-
-        // Z = Clear EEPROM
-        set_indicator_color(
-            74,
-            0x7A, 0x00, 0xFF,
-            led_min,
-            led_max
-        );
-
-        // S = SignalRGB
-        set_indicator_color(
-            52,
-            0x00, 0xFF, 0x00,
-            led_min,
-            led_max
-        );
-
-        // O = OpenRGB
-        set_indicator_color(
-            40,
-            0x00, 0xFF, 0xFF,
-            led_min,
-            led_max
-        );
+        for (uint8_t i = 0; i < sizeof(led_indexes); i++) {
+            set_indicator_color(led_indexes[i], 0xFF, 0x60, 0x00, led_min, led_max);
+        }
     }
 
 

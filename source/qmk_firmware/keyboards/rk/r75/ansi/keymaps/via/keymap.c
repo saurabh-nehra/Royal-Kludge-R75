@@ -106,18 +106,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_TRNS,  KC_MYCM,  KC_WWW_HOME, KC_MAIL, KC_CALC, KC_MSEL, KC_MSTP, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, KC_SCRL, KC_TRNS,
         SOCDTOG,  KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS,  KC_TRNS, MS_UP,        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, RGB_M_P, RM_PREV, RM_NEXT, RM_TOGG, KC_INS,
-        KC_TRNS,  MS_LEFT, MS_DOWN,      MS_RGHT, KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_TRNS, KC_TRNS, KC_TRNS, KC_END,
+        KC_TRNS,  MS_LEFT, MS_DOWN,      MS_RGHT, KC_TRNS, TG(_CTL_LYR), KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_TRNS, KC_TRNS, KC_TRNS, KC_END,
         MS_BTN2,  KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, RM_VALU ,
         KC_TRNS,  KC_TRNS, KC_TRNS,                      MS_BTN1,                                KC_TRNS, MO(4), RM_HUED, RM_VALD, RM_HUEU
     ),
 
-    [2] = LAYOUT( /* Layer 2 */
-        KC_ESC,   KC_F1,    KC_F2,     KC_F3,     KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,   KC_F11,   KC_F12,   KC_DEL,   KC_MUTE,
-        KC_GRV,   KC_1,     KC_2,      KC_3,      KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_HOME,
-        KC_TAB,   KC_Q,     KC_W,      KC_E,      KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_BSLS,  KC_PGUP,
-        KC_CAPS,  KC_A,     KC_S,      KC_D,      KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,  KC_QUOT,  KC_ENT,    KC_PGDN,
-        KC_LSFT,  KC_Z,     KC_X,      KC_C,      KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_SLSH,  KC_RSFT,  KC_UP,
-        KC_LCTL,  KC_LALT,  KC_LGUI,                      KC_SPC,                                 KC_RGUI,  KC_TRNS,  KC_LEFT,  KC_DOWN,  KC_RGHT
+    [2] = LAYOUT( /* Game Layer */
+        KC_ESC, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_LALT, KC_TRNS, KC_TRNS, KC_RGUI, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
     ),
 
     [3] = LAYOUT( /* Numpad Layer */
@@ -150,40 +150,28 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 #endif
 // clang-format on
 
-// led_config_t g_led_config = {
-//     // Key Matrix to LED Index mapping
-//     {
-//         { 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8 },       // Row 1
-//         { 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 7 },  // Row 2
-//         { 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 6 },  // Row 3
-//         { 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 5 },      // Row 4 (NO_LED removed)
-//         { 75, 74, 73, 72, 71, 70, 69, 68, 67, 66, 65, 64, 63 },         // Row 5 (adjusted to remove NO_LED)
-//         { 76, 77, 78, 79, 0, 1, 2, 3, 4 }                              // Row 6 (adjusted to fill the row and remove NO_LED)
-//     },
-//     // LED Index to Physical XY Positions (x, y positions of each LED)
-//     {
-//         {  0,  0 }, { 10,  0 }, { 20,  0 }, { 30,  0 }, { 40,  0 }, { 50,  0 }, { 60,  0 }, { 70,  0 }, { 80,  0 }, { 90,  0 }, {100,  0 }, {110,  0 }, {120,  0 }, {130,  0 }, // Row 1
-//         {  0, 10 }, { 10, 10 }, { 20, 10 }, { 30, 10 }, { 40, 10 }, { 50, 10 }, { 60, 10 }, { 70, 10 }, { 80, 10 }, { 90, 10 }, {100, 10 }, {110, 10 }, {120, 10 }, {130, 10 }, {140, 10 }, // Row 2
-//         {  0, 20 }, { 10, 20 }, { 20, 20 }, { 30, 20 }, { 40, 20 }, { 50, 20 }, { 60, 20 }, { 70, 20 }, { 80, 20 }, { 90, 20 }, {100, 20 }, {110, 20 }, {120, 20 }, {130, 20 }, {140, 20 }, // Row 3
-//         {  0, 30 }, { 10, 30 }, { 20, 30 }, { 30, 30 }, { 40, 30 }, { 50, 30 }, { 60, 30 }, { 70, 30 }, { 80, 30 }, { 90, 30 }, {100, 30 }, {110, 30 }, {120, 30 }, {130, 30 }, // Row 4
-//         {  0, 40 }, { 10, 40 }, { 20, 40 }, { 30, 40 }, { 40, 40 }, { 50, 40 }, { 60, 40 }, { 70, 40 }, { 80, 40 }, { 90, 40 }, {100, 40 }, {110, 40 }, {120, 40 }, // Row 5
-//         {  0, 50 }, { 10, 50 }, { 20, 50 }, { 30, 50 }, { 40, 50 }, { 50, 50 }, { 60, 50 }, { 70, 50 }, { 80, 50 } // Row 6
-//     },
-//     // LED Index to flags
-//     {
-//         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, // Row 1 (14 LEDs)
-//         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, // Row 2 (15 LEDs)
-//         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, // Row 3 (15 LEDs)
-//         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, // Row 4 (14 LEDs)
-//         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, // Row 5 (12 LEDs)
-//         1, 1, 1, 1, 1, 1, 1, 1 // Row 6 (8 LEDs)
-//     }
-// };
+// SOCD follows the game layer. Fn+` still toggles it by hand.
+layer_state_t layer_state_set_user(layer_state_t state) {
+    static bool was_game = false;
+    bool        game     = IS_LAYER_ON_STATE(state, _CTL_LYR);
 
-extern uint8_t is_orgb_mode;
+    if (game != was_game) {
+        was_game             = game;
+        socd_cleaner_enabled = game;
+        socd_v.held[0] = socd_v.held[1] = false;
+        socd_h.held[0] = socd_h.held[1] = false;
+    }
+    return state;
+}
 
-extern uint8_t is_srgb_mode;
+// Caps tap/hold: choose Ctrl as soon as another key is pressed.
+bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
+    return keycode == MT(MOD_LCTL, KC_ESC);
+}
 
+// Shift + Backspace = Delete
+const key_override_t delete_override = ko_make_basic(MOD_MASK_SHIFT, KC_BSPC, KC_DEL);
+const key_override_t *key_overrides[] = {&delete_override};
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (!process_socd_cleaner(keycode, record, &socd_v)) {
@@ -197,6 +185,17 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
 
     switch (keycode) {
+        case MT(MOD_LCTL, KC_ESC):
+            if (record->tap.count == 0) {
+                return true; // hold: normal Ctrl
+            }
+            if (record->event.pressed) {
+                register_code(KC_ESC);
+            } else {
+                wait_ms(30); // keep Esc down long enough for games
+                unregister_code(KC_ESC);
+            }
+            return false;
         case QK_MAGIC_TOGGLE_NKRO:
             if (record->event.pressed) {
                 clear_keyboard(); // clear first buffer to prevent stuck keys

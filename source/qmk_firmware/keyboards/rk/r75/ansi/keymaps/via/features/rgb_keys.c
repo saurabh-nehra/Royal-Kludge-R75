@@ -10,7 +10,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
             if (record->event.pressed) {
                 switch (rgb_matrix_get_flags()) {
                     case LED_FLAG_ALL: {
-                        rgb_matrix_set_flags_noeeprom(LED_FLAG_INDICATOR);
+                        rgb_matrix_set_flags(LED_FLAG_INDICATOR);
                         // rgb_matrix_set_color_all(0, 0, 0);
                         indicator_enqueue(79, 200, 3, INDICATOR_RGB_DARK_RED); // blink space too
                         indicator_enqueue(78, 200, 3, INDICATOR_RGB_DARK_RED);  // blink left alt
@@ -20,7 +20,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                         HSV current_hsv = rgb_matrix_get_hsv();
                         RGB rgb         = hsv_to_rgb(current_hsv);
                         rgb_matrix_set_color_all(rgb.r, rgb.g, rgb.b);
-                        rgb_matrix_set_flags_noeeprom(LED_FLAG_ALL);
+                        rgb_matrix_set_flags(LED_FLAG_ALL);
                         blink_space(true);
                     } break;
                 }
@@ -28,17 +28,17 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
             return false;
         case RM_NEXT:
             if (record->event.pressed) {
-                rgb_matrix_step_noeeprom();
+                rgb_matrix_step();
             }
             return false;
         case RM_PREV:
             if (record->event.pressed) {
-                rgb_matrix_step_reverse_noeeprom();
+                rgb_matrix_step_reverse();
             }
             return false;
         case RGB_M_P:
             if (record->event.pressed) {
-                rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
+                rgb_matrix_mode(RGB_MATRIX_SOLID_COLOR);
                 blink_space(true);
             }
             return false;
@@ -51,7 +51,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                     indicator_enqueue(60, 200, 2, RGB_BLACK);              // ; - SPD
                     blink_space(false);
                 }
-                rgb_matrix_increase_speed_noeeprom();
+                rgb_matrix_increase_speed();
             }
             return false;
         case RM_SPDD:
@@ -61,9 +61,9 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                     indicator_enqueue(61, 200, 2, RGB_BLACK);              // ' - SPI
                     indicator_enqueue(60, 200, 4, INDICATOR_RGB_DARK_RED); // ; - SPD
                     blink_space(false);
-                    rgb_matrix_set_speed_noeeprom(RGB_MATRIX_SPD_STEP);
+                    rgb_matrix_set_speed(RGB_MATRIX_SPD_STEP);
                 }
-                rgb_matrix_decrease_speed_noeeprom();
+                rgb_matrix_decrease_speed();
             }
             return false;
         case RM_HUEU:
@@ -76,7 +76,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 } else {
                     indicator_enqueue(40, 150, 1, RGB_WHITE); // O - HUI
                 }
-                rgb_matrix_increase_hue_noeeprom();
+                rgb_matrix_increase_hue();
             }
             return false;
         case RM_HUED:
@@ -89,7 +89,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                 } else {
                     indicator_enqueue(40, 150, 1, RGB_WHITE); // I - HUD
                 }
-                rgb_matrix_decrease_hue_noeeprom();
+                rgb_matrix_decrease_hue();
             }
             return false;
         case RM_SATU:
@@ -100,7 +100,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                     indicator_enqueue(58, 200, 2, RGB_BLACK);              // K - SAD
                     blink_space(false);
                 }
-                rgb_matrix_increase_sat_noeeprom();
+                rgb_matrix_increase_sat();
             } else {
                 indicator_enqueue(59, 150, 1, RGB_WHITE); // L - SAI
             }
@@ -113,7 +113,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                     indicator_enqueue(58, 200, 4, INDICATOR_RGB_DARK_RED); // K - SAD
                     blink_space(false);
                 }
-                rgb_matrix_decrease_sat_noeeprom();
+                rgb_matrix_decrease_sat();
             } else {
                 indicator_enqueue(59, 150, 1, RGB_WHITE); // K - SAD
             }
@@ -126,7 +126,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                     blink_space(false);
                     blink_arrows();
                 }
-                rgb_matrix_increase_val_noeeprom();
+                rgb_matrix_increase_val();
             } else {
                 indicator_enqueue(66, 150, 1, RGB_WHITE); // . - VAI
             }
@@ -139,7 +139,7 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                     blink_space(false);
                     blink_arrows();
                 }
-                rgb_matrix_decrease_val_noeeprom();
+                rgb_matrix_decrease_val();
             } else {
                 indicator_enqueue(66, 150, 1, RGB_WHITE); // , - VAD
             }
